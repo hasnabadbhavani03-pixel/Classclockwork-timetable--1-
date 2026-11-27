@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClassClockwork – ZeroClash Timetable Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+ <div class="brand"><h1>ClassClockwork</h1><p>ZeroClash timetable generator · CSP backtracking with MRV</p><span id="store" class="badge" role="status">Connecting…</span></div>
+ <div class="acts">
+  <select id="preset" aria-label="Sample data"><option value="1">Sample: CS semester (3 batches, 8 subjects)</option><option value="2">Sample: Quick demo (2 batches, 6 subjects)</option></select>
+  <button id="load">Load sample</button>
+  <label>Lunch after <select id="lunch"><option value="2">P2</option><option value="3" selected>P3</option><option value="4">P4</option></select></label>
+  <button id="gen" class="pri">Generate Timetable</button>
+ </div>
+</header>
+<main>
+ <section class="card"><h2>Academic resources</h2><div class="tabs" id="tabs"></div><div id="res"></div></section>
+ <div>
+  <section class="card">
+   <div class="bar">
+    <div class="seg" id="vt"><button data-t="b" class="on">Batch view</button><button data-t="f">Faculty view</button></div>
+    <select id="ent" aria-label="Choose batch or faculty"></select>
+    <button id="undo">Undo move</button><button id="pdf">Export PDF</button><button id="print">Print</button><button id="ics">Export .ics</button>
+   </div>
+   <div class="stats" id="stats"></div>
+   <div class="gw" id="grid"></div>
+   <p style="color:var(--mut);font-size:12px;margin:8px 0 0">Drag a class (or tap it, then tap a slot) to move it. Clashes turn red instantly. Labs move as one block.</p>
+  </section>
+  <div class="three">
+   <section class="card"><h2>Clash auditor</h2><ul id="aud"></ul></section>
+   <section class="card"><h2>Unallocated classes</h2><ul id="un"></ul></section>
+   <section class="card"><h2>Faculty workload</h2><div id="wl"></div></section>
+  </div>
+ </div>
+</main>
+<div id="toast" role="status"></div><div id="pa"></div>
+
+<script src="js/core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

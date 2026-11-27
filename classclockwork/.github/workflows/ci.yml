@@ -1,0 +1,27 @@
+name: CI
+on:
+  push: { branches: [main, master] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22.x, 24.x]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - name: Syntax check front end and server
+        run: |
+          for f in js/*.js server/*.js tests/*.js; do node --check "$f"; done
+      - name: Run tests (solver + API + SQLite)
+        run: npm test
+      - name: Smoke-test the real server
+        run: |
+          PORT=3111 DB_FILE=$RUNNER_TEMP/smoke.db npm start > server.log 2>&1 &
+          sleep 2
+          curl -fsS http://127.0.0.1:3111/api/health
+          curl -fsS http://127.0.0.1:3111/ | grep -q ClassClockwork
+          kill %1
+          head -5 server.log

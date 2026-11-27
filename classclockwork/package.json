@@ -1,0 +1,13 @@
+{
+  "name": "classclockwork",
+  "version": "2.1.0",
+  "description": "ZeroClash timetable generator: CSP backtracking (MRV + forward checking), SQLite-backed Node API, interactive drag-and-drop grid",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/solver.test.js tests/api.test.js tests/hardening.test.js",
+    "test:solver": "node tests/solver.test.js"
+  },
+  "license": "MIT"
+}
